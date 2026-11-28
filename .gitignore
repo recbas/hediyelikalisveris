@@ -8,3 +8,4 @@ out/
 .DS_Store
 !assets/ekran.mp4
 .media/
+!duyuru/assets/ekran/*.mp4

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "w0",
+    "text": "Kontrol",
+    "start": 0.299,
+    "end": 0.768
+  },
+  {
+    "id": "w1",
+    "text": "et",
+    "start": 0.811,
+    "end": 0.896
+  },
+  {
+    "id": "w2",
+    "text": "ve",
+    "start": 0.981,
+    "end": 1.067
+  },
+  {
+    "id": "w3",
+    "text": "siparişini",
+    "start": 1.109,
+    "end": 1.749
+  },
+  {
+    "id": "w4",
+    "text": "ver.",
+    "start": 1.792,
+    "end": 2.227
+  }
+]

@@ -1,0 +1,277 @@
+<!doctype html>
+<html
+  lang="tr"
+  data-composition-variables='[
+    {"id":"ground","type":"color","label":"Zemin","default":"#f4efe6"},
+    {"id":"sage","type":"color","label":"Marka yeşili","default":"#70857a"},
+    {"id":"ink","type":"color","label":"Yazı","default":"#2c3631"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #f4efe6;
+        --sage: #70857a;
+        --ink: #2c3631;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      #backdrop {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 620px 900px at 50% 62%, rgba(112, 133, 122, 0.26), rgba(112, 133, 122, 0) 70%),
+          linear-gradient(180deg, #f8f4ec 0%, var(--ground) 55%, #ece5d8 100%);
+      }
+      #phone {
+        position: absolute;
+        left: 262px;
+        top: 530px;
+        width: 556px;
+        height: 1166px;
+        border-radius: 78px;
+        background: #1c1d1f;
+        box-shadow:
+          0 50px 90px rgba(44, 54, 49, 0.28),
+          0 12px 24px rgba(44, 54, 49, 0.18),
+          inset 0 0 0 3px #3a3c40;
+      }
+      #screen {
+        position: absolute;
+        left: 18px;
+        top: 18px;
+        width: 520px;
+        height: 1130px;
+        border-radius: 62px;
+        overflow: hidden;
+        background: #fff;
+      }
+      /* iOS status bar drawn above the page (the recording is the browser viewport only). */
+      #statusbar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 520px;
+        height: 71px;
+        background: #fff;
+        font-family: "Open Sans", sans-serif;
+        font-weight: 700;
+        font-size: 22px;
+        color: #111;
+      }
+      #sb-time {
+        position: absolute;
+        left: 58px;
+        top: 24px;
+      }
+      #sb-island {
+        position: absolute;
+        left: 196px;
+        top: 16px;
+        width: 128px;
+        height: 38px;
+        border-radius: 19px;
+        background: #000;
+      }
+      #sb-icons {
+        position: absolute;
+        right: 44px;
+        top: 27px;
+        display: flex;
+        gap: 7px;
+        align-items: flex-end;
+      }
+      .bar { width: 5px; background: #111; border-radius: 1px; }
+      #sb-batt {
+        width: 36px;
+        height: 18px;
+        border: 2px solid #111;
+        border-radius: 5px;
+        padding: 2px;
+        margin-left: 6px;
+      }
+      #sb-batt i { display: block; width: 70%; height: 100%; background: #111; border-radius: 2px; }
+      #viewport {
+        position: absolute;
+        left: 0;
+        top: 71px;
+        width: 520px;
+        height: 1059px;
+        overflow: hidden;
+      }
+      #zoom {
+        position: absolute;
+        inset: 0;
+      }
+      #zoom video {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 520px;
+        height: 1059px;
+        object-fit: cover;
+      }
+      #titles,
+      #outro,
+      #subtitles {
+        position: absolute;
+        inset: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Cuts sit on the music's beat grid: 126 BPM, one beat = 0.476 s. -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="24.286"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="backdrop"></div>
+
+      <div id="phone" data-layout-allow-overflow>
+        <div id="screen">
+          <div id="statusbar">
+            <span id="sb-time" data-layout-ignore>14:12</span>
+            <div id="sb-island"></div>
+            <div id="sb-icons">
+              <span class="bar" style="height:7px"></span><span class="bar" style="height:10px"></span><span class="bar" style="height:13px"></span><span class="bar" style="height:16px"></span>
+              <span id="sb-batt"><i></i></span>
+            </div>
+          </div>
+          <div id="viewport">
+          <div id="zoom">
+            <!-- Recorded in iPhone view on hediyelikalisveris.com (store set to Türkiye, prices in ₺). -->
+            <video id="v-hook" class="clip" src="assets/ekran/p1-anahtarlik.mp4" muted playsinline
+              data-start="0" data-duration="2.381" data-media-start="7.5" data-playback-rate="0.25" data-track-index="0"></video>
+            <video id="v-home" class="clip" src="assets/ekran/home.mp4" muted playsinline
+              data-start="2.381" data-duration="1.905" data-media-start="0" data-playback-rate="1.1" data-track-index="0"></video>
+            <video id="v-p1" class="clip" src="assets/ekran/p1-anahtarlik.mp4" muted playsinline
+              data-start="4.286" data-duration="2.857" data-media-start="0.4" data-playback-rate="1" data-track-index="0"></video>
+            <video id="v-p2" class="clip" src="assets/ekran/p2-kina.mp4" muted playsinline
+              data-start="7.143" data-duration="2.381" data-media-start="0.3" data-playback-rate="1.2" data-track-index="0"></video>
+            <video id="v-p3" class="clip" src="assets/ekran/p3-ayna.mp4" muted playsinline
+              data-start="9.524" data-duration="2.857" data-media-start="0.3" data-playback-rate="1.05" data-track-index="0"></video>
+            <video id="v-p4" class="clip" src="assets/ekran/p4-kina2.mp4" muted playsinline
+              data-start="12.381" data-duration="2.381" data-media-start="0.3" data-playback-rate="1.4" data-track-index="0"></video>
+            <video id="v-renk" class="clip" src="assets/ekran/p1-anahtarlik.mp4" muted playsinline
+              data-start="14.762" data-duration="1.905" data-media-start="6.0" data-playback-rate="1.1" data-track-index="0"></video>
+            <video id="v-order" class="clip" src="assets/ekran/order.mp4" muted playsinline
+              data-start="16.667" data-duration="3.333" data-media-start="0" data-playback-rate="0.8" data-track-index="0"></video>
+            <video id="v-end" class="clip" src="assets/ekran/order.mp4" muted playsinline
+              data-start="20" data-duration="4.286" data-media-start="2.7" data-playback-rate="0.01" data-track-index="0"></video>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="titles" data-composition-id="titles" data-composition-src="compositions/titles.html"
+        data-start="0" data-duration="20" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html"
+        data-start="20" data-duration="4.286" data-track-index="2" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+
+      <!-- English subtitles of the Turkish narration. -->
+      <div id="subtitles" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html"
+        data-start="0" data-duration="24.286" data-track-index="5" data-track-kind="captions"
+        data-width="1080" data-height="1920"></div>
+
+      <!-- Music: louder bed than the product video; enters on the beat where the track opens up. -->
+      <audio id="music" class="clip" src="assets/bgm/track.mp3" data-start="0" data-duration="24.286"
+        data-media-start="15.26" data-volume="0.26" data-fade-in="0.3" data-fade-out="1.6"
+        data-track-index="6"></audio>
+
+      <!-- Turkish voiceover (HeyGen, DILAI). -->
+      <audio id="vo-0" class="clip" src="assets/voice/v0.wav" data-start="0" data-duration="2.69" data-volume="1" data-track-index="7"></audio>
+      <audio id="vo-1" class="clip" src="assets/voice/v1.wav" data-start="2.75" data-duration="1.67" data-volume="1" data-track-index="7"></audio>
+      <audio id="vo-2" class="clip" src="assets/voice/v2.wav" data-start="4.5" data-duration="3.66" data-volume="1" data-track-index="7"></audio>
+      <audio id="vo-3" class="clip" src="assets/voice/v3.wav" data-start="9.6" data-duration="3.5" data-volume="1" data-track-index="7"></audio>
+      <audio id="vo-4" class="clip" src="assets/voice/v4.wav" data-start="16.8" data-duration="2.27" data-volume="1" data-track-index="7"></audio>
+      <audio id="vo-5" class="clip" src="assets/voice/v5.wav" data-start="20.3" data-duration="2.93" data-volume="1" data-track-index="7"></audio>
+
+      <!-- Whoosh only on the section changes; montage cuts ride the music. Sparkle on the logo. -->
+      <audio id="sfx-1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="2.33" data-duration="0.57" data-volume="0.3" data-track-index="3"></audio>
+      <audio id="sfx-2" class="clip" src="assets/sfx/whoosh.mp3" data-start="4.236" data-duration="0.57" data-volume="0.3" data-track-index="3"></audio>
+      <audio id="sfx-3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="16.617" data-duration="0.57" data-volume="0.3" data-track-index="3"></audio>
+      <audio id="sfx-4" class="clip" src="assets/sfx/whoosh.mp3" data-start="19.95" data-duration="0.57" data-volume="0.35" data-track-index="3"></audio>
+      <audio id="sfx-5" class="clip" src="assets/sfx/sparkle.mp3" data-start="20.35" data-duration="1.8" data-volume="0.45" data-track-index="4"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const W = 520, H = 1059;
+      function frame(s, fx, fy) {
+        const lim = (s - 1) / 2;
+        const x = Math.max(-lim * W, Math.min(lim * W, (0.5 - fx) * W * s));
+        const y = Math.max(-lim * H, Math.min(lim * H, (0.5 - fy) * H * s));
+        return { scale: s, x, y };
+      }
+      // Zoom keyframes: [time, scale, fx, fy, move]. move = seconds to ease into this state
+      // (0 = hard cut). The state is computed from the timeline time alone, so any seek is exact.
+      const K = [
+        [0, 1.45, 0.5, 0.34, 0],      // hook: finished keychain, close
+        [2.381, 1, 0.5, 0.5, 0],      // 1. home, full screen
+        [4.286, 1.25, 0.5, 0.3, 0],   // 2. montage: keychain
+        [5.2, 1.6, 0.5, 0.2, 0.6],
+        [7.143, 1.2, 0.5, 0.45, 0],   // henna set
+        [8.0, 1.65, 0.38, 0.42, 0.6],
+        [9.524, 1.3, 0.32, 0.45, 0],   // hand mirror
+        [10.4, 2.3, 0.29, 0.4, 0.6],
+        [12.381, 1.25, 0.5, 0.42, 0], // comb & mirror set
+        [13.2, 1.7, 0.5, 0.36, 0.6],
+        [14.762, 1.15, 0.6, 0.45, 0], // colour pick
+        [16.667, 1, 0.5, 0.5, 0],     // 3. order, full screen
+      ];
+      const ease = gsap.parseEase("power2.inOut");
+      function zoomAt(t) {
+        let i = 0;
+        while (i + 1 < K.length && K[i + 1][0] <= t) i++;
+        const [t1, s1, x1, y1, d1] = K[i];
+        let st = frame(s1, x1, y1);
+        if (d1 > 0 && t < t1 && i > 0) st = st; // never reached: moves end at their keyframe time
+        // A move eases from the previous state into this one over [t1 - d1, t1].
+        const nxt = K[i + 1];
+        if (nxt && nxt[4] > 0 && t > nxt[0] - nxt[4]) {
+          const a = frame(s1, x1, y1), b2 = frame(nxt[1], nxt[2], nxt[3]);
+          const k = ease((t - (nxt[0] - nxt[4])) / nxt[4]);
+          st = { scale: a.scale + (b2.scale - a.scale) * k, x: a.x + (b2.x - a.x) * k, y: a.y + (b2.y - a.y) * k };
+        }
+        return st;
+      }
+      const clock = { t: 0 };
+      tl.to(clock, {
+        t: 24.286, duration: 24.286, ease: "none",
+        onUpdate: () => gsap.set("#zoom", zoomAt(clock.t)),
+      }, 0);
+      gsap.set("#zoom", zoomAt(0));
+
+      // Outro: the phone carries down and shrinks under the logo.
+      tl.to("#phone", { y: 290, scale: 0.6, duration: 0.65, ease: "power3.inOut" }, 20);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

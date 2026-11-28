@@ -1,0 +1,154 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .cap {
+      position: absolute;
+      left: 108px;
+      right: 108px;
+      top: 290px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 26px 10px 12px;
+      border-radius: 999px;
+      background: var(--sage, #70857a);
+      color: #fff;
+      font-family: "Open Sans", sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.14em;
+    }
+    .num {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--sage, #70857a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+    .title {
+      margin-top: 18px;
+      font-family: "EB Garamond", serif;
+      font-weight: 600;
+      font-size: 80px;
+      line-height: 1;
+      color: var(--ink, #2c3631);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .title .w {
+      display: inline-block;
+    }
+    .accent {
+      color: var(--sage, #70857a);
+      font-style: italic;
+    }
+    .hook-title {
+      margin-top: 0;
+      font-size: 76px;
+      line-height: 1.05;
+      white-space: normal;
+    }
+    .hook-sub {
+      margin-top: 20px;
+      font-family: "Open Sans", sans-serif;
+      font-weight: 600;
+      font-size: 30px;
+      letter-spacing: 0.12em;
+      color: var(--sage, #70857a);
+    }
+    /* Product label that changes during the montage. */
+    .label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 470px;
+      display: flex;
+      justify-content: center;
+    }
+    .label span {
+      padding: 6px 22px;
+      border-radius: 999px;
+      border: 2px solid var(--sage, #70857a);
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--sage, #70857a);
+      font-family: "Open Sans", sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.08em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="titles" data-width="1080" data-height="1920">
+    <div id="t-hook" class="cap clip" data-start="0" data-duration="2.381" data-track-index="0">
+      <div class="title hook-title"><span class="w">Hediyeliğini</span> <span class="w">artık</span><br /><span class="w accent">kendin</span> <span class="w">tasarla</span></div>
+      <div class="hook-sub" id="hook-sub">SEÇ · TASARLA · SİPARİŞ VER</div>
+    </div>
+    <div id="t-1" class="cap clip" data-start="2.381" data-duration="1.905" data-track-index="0">
+      <div class="chip"><span class="num">1</span>ADIM</div>
+      <div class="title"><span class="w">Ürününü</span> <span class="w accent">seç</span></div>
+    </div>
+    <div id="t-2" class="cap clip" data-start="4.286" data-duration="12.381" data-track-index="0">
+      <div class="chip"><span class="num">2</span>ADIM</div>
+      <div class="title"><span class="w">İsmini</span> <span class="w">yaz,</span> <span class="w accent">tasarla</span></div>
+    </div>
+    <div id="t-3" class="cap clip" data-start="16.667" data-duration="3.333" data-track-index="0">
+      <div class="chip"><span class="num">3</span>ADIM</div>
+      <div class="title"><span class="w">Kontrol</span> <span class="w">et,</span> <span class="w accent">sipariş ver</span></div>
+    </div>
+
+    <div id="lb-1" class="label clip" data-start="4.286" data-duration="2.857" data-track-index="1"><span>ANAHTARLIK</span></div>
+    <div id="lb-2" class="label clip" data-start="7.143" data-duration="2.381" data-track-index="1"><span>KINA SETİ</span></div>
+    <div id="lb-3" class="label clip" data-start="9.524" data-duration="2.857" data-track-index="1"><span>EL AYNASI</span></div>
+    <div id="lb-4" class="label clip" data-start="12.381" data-duration="2.381" data-track-index="1"><span>TARAK &amp; AYNA SETİ</span></div>
+    <div id="lb-5" class="label clip" data-start="14.762" data-duration="1.905" data-track-index="1"><span>RENK SEÇİMİ</span></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const groups = [
+      ["#t-hook", 0, 2.381],
+      ["#t-1", 2.381, 1.905],
+      ["#t-2", 4.286, 12.381],
+      ["#t-3", 16.667, 3.333],
+    ];
+    groups.forEach(([sel, start, dur], i) => {
+      const words = document.querySelectorAll(sel + " .w");
+      const chip = document.querySelector(sel + " .chip");
+      if (i === 0) {
+        // Frame 0 is the thumbnail: the hook line is set from the first frame.
+        tl.set(words, { opacity: 1 }, 0);
+        tl.fromTo("#hook-sub", { opacity: 0, filter: "blur(6px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 0.48);
+      } else {
+        tl.fromTo(chip, { opacity: 0, filter: "blur(8px)", scale: 0.9 },
+          { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.35, ease: "back.out(1.4)" }, start);
+        tl.fromTo(words, { opacity: 0, filter: "blur(6px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.07, ease: "power4.out" }, start + 0.1);
+      }
+      tl.to(sel + " > *", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power3.in" }, start + dur - 0.2);
+    });
+    // Labels: whole line blurs in on the cut, out just before the next.
+    document.querySelectorAll(".label").forEach((el) => {
+      const s = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration);
+      const span = el.querySelector("span");
+      tl.fromTo(span, { opacity: 0, filter: "blur(8px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, s + 0.05);
+      tl.to(span, { opacity: 0, duration: 0.12, ease: "power2.in" }, s + d - 0.14);
+    });
+    window.__timelines["titles"] = tl;
+  </script>
+</template>
