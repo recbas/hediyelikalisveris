@@ -1,0 +1,8 @@
+node_modules/
+renders/
+out/
+*.mp4
+*.webm
+*.mov
+.hyperframes/
+.DS_Store
