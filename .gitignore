@@ -6,3 +6,4 @@ out/
 *.mov
 .hyperframes/
 .DS_Store
+!assets/ekran.mp4

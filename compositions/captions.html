@@ -1,0 +1,145 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    .cap {
+      position: absolute;
+      left: 108px;
+      right: 108px;
+      top: 300px;
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 26px 10px 12px;
+      border-radius: 999px;
+      background: var(--sage, #70857a);
+      color: #fff;
+      font-family: "Open Sans", sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.14em;
+    }
+    .num {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--sage, #70857a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+    .title {
+      margin-top: 22px;
+      font-family: "EB Garamond", serif;
+      font-weight: 600;
+      font-size: 84px;
+      line-height: 1;
+      color: var(--ink, #2c3631);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .title .w {
+      display: inline-block;
+    }
+    .hook-title {
+      font-size: 84px;
+      margin-top: 0;
+    }
+    .hook-sub {
+      margin-top: 22px;
+      font-family: "Open Sans", sans-serif;
+      font-weight: 600;
+      font-size: 34px;
+      letter-spacing: 0.06em;
+      color: var(--sage, #70857a);
+    }
+    .accent {
+      color: var(--sage, #70857a);
+      font-style: italic;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-hook" class="cap clip" data-start="0" data-duration="2.6" data-track-index="0">
+      <div class="title hook-title" id="hook-title"><span class="w">Hediyeni</span> <span class="w accent">kendin</span> <span class="w">tasarla</span></div>
+      <div class="hook-sub" id="hook-sub">6 ADIMDA · 1 DAKİKADA</div>
+    </div>
+
+    <div id="cap-1" class="cap clip" data-start="2.6" data-duration="4" data-track-index="0">
+      <div class="chip"><span class="num">1</span>ADIM</div>
+      <div class="title"><span class="w">Ürünü</span> <span class="w accent">seç</span></div>
+    </div>
+    <div id="cap-2" class="cap clip" data-start="6.6" data-duration="2.8" data-track-index="0">
+      <div class="chip"><span class="num">2</span>ADIM</div>
+      <div class="title"><span class="w">Adedi</span> <span class="w accent">belirle</span></div>
+    </div>
+    <div id="cap-3" class="cap clip" data-start="9.4" data-duration="5" data-track-index="0">
+      <div class="chip"><span class="num">3</span>ADIM</div>
+      <div class="title"><span class="w">İsimleri</span> <span class="w accent">yaz</span></div>
+    </div>
+    <div id="cap-4" class="cap clip" data-start="14.4" data-duration="3.75" data-track-index="0">
+      <div class="chip"><span class="num">4</span>ADIM</div>
+      <div class="title"><span class="w">Tarihi</span> <span class="w accent">ekle</span></div>
+    </div>
+    <div id="cap-5" class="cap clip" data-start="18.15" data-duration="3.125" data-track-index="0">
+      <div class="chip"><span class="num">5</span>ADIM</div>
+      <div class="title"><span class="w">Anahtarlık</span> <span class="w">rengini</span> <span class="w accent">seç</span></div>
+    </div>
+    <div id="cap-6" class="cap clip" data-start="21.275" data-duration="4.5" data-track-index="0">
+      <div class="chip"><span class="num">6</span>ADIM</div>
+      <div class="title"><span class="w">Kontrol</span> <span class="w">et,</span> <span class="w accent">sipariş ver</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const groups = [
+      ["#cap-hook", 0, 2.6],
+      ["#cap-1", 2.6, 4],
+      ["#cap-2", 6.6, 2.8],
+      ["#cap-3", 9.4, 5],
+      ["#cap-4", 14.4, 3.75],
+      ["#cap-5", 18.15, 3.125],
+      ["#cap-6", 21.275, 4.5],
+    ];
+
+    groups.forEach(([sel, start, dur], i) => {
+      const words = document.querySelectorAll(sel + " .w");
+      const chip = document.querySelector(sel + " .chip");
+      const sub = document.querySelector(sel + " .hook-sub");
+      const inAt = i === 0 ? 0 : start; // the hook is already on screen at frame 0
+      if (chip) {
+        tl.fromTo(chip, { opacity: 0, filter: "blur(8px)", scale: 0.9 },
+          { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.35, ease: "back.out(1.4)" }, inAt);
+      }
+      if (i === 0) {
+        // Frame 0 is the thumbnail: the hook line is fully set from the first frame.
+        tl.set(words, { opacity: 1, filter: "blur(0px)" }, 0);
+        tl.fromTo(sub, { opacity: 0, filter: "blur(6px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 0.45);
+      } else {
+        // Per word: blur 6 -> 0, opacity 0 -> 1, 0.07 s apart, no translate.
+        tl.fromTo(words, { opacity: 0, filter: "blur(6px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.07, ease: "power4.out" }, inAt + 0.1);
+      }
+      // Exit: blur-out and fade, done just before the next step cuts in.
+      const outAt = start + dur - 0.2;
+      tl.to(sel + " > *", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power3.in" }, outAt);
+    });
+
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
