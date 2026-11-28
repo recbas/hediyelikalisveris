@@ -1,0 +1,38 @@
+[
+  {
+    "id": "w0",
+    "text": "Tasarımını",
+    "start": 0.299,
+    "end": 0.896
+  },
+  {
+    "id": "w1",
+    "text": "kontrol",
+    "start": 0.939,
+    "end": 1.3227
+  },
+  {
+    "id": "w2",
+    "text": "et",
+    "start": 1.365,
+    "end": 1.493
+  },
+  {
+    "id": "w3",
+    "text": "ve",
+    "start": 1.792,
+    "end": 1.92
+  },
+  {
+    "id": "w4",
+    "text": "siparişini",
+    "start": 1.963,
+    "end": 2.645
+  },
+  {
+    "id": "w5",
+    "text": "ver.",
+    "start": 2.688,
+    "end": 2.966575963718821
+  }
+]
