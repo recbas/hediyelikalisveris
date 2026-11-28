@@ -8,25 +8,25 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 620px 760px at 50% 52%, rgba(112, 133, 122, 0.24), rgba(112, 133, 122, 0) 70%),
+        radial-gradient(ellipse 620px 760px at 50% 48%, rgba(112, 133, 122, 0.24), rgba(112, 133, 122, 0) 70%),
         linear-gradient(180deg, #f8f4ec 0%, #f4efe6 55%, #ece5d8 100%);
     }
     #outro-logo {
       position: absolute;
-      left: 190px;
-      top: 270px;
-      width: 700px;
+      left: 210px;
+      top: 250px;
+      width: 660px;
       height: auto;
     }
     #outro-line {
       position: absolute;
-      left: 100px;
-      right: 100px;
-      top: 440px;
+      left: 90px;
+      right: 90px;
+      top: 405px;
       text-align: center;
       font-family: "EB Garamond", serif;
       font-weight: 500;
-      font-size: 60px;
+      font-size: 58px;
       line-height: 1.1;
       color: var(--ink, #2c3631);
     }
@@ -35,74 +35,87 @@
     }
     #outro-photo {
       position: absolute;
-      left: 290px;
-      top: 560px;
-      width: 500px;
-      height: 667px;
+      left: 315px;
+      top: 510px;
+      width: 450px;
+      height: 600px;
       border-radius: 28px;
       object-fit: cover;
       box-shadow: 0 40px 80px rgba(44, 54, 49, 0.25);
     }
-    #outro-sizes {
+    #outro-models {
       position: absolute;
       left: 0;
       right: 0;
-      top: 1270px;
+      top: 1150px;
       text-align: center;
       font-family: "Open Sans", sans-serif;
       font-weight: 700;
       font-size: 32px;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       color: var(--sage, #70857a);
     }
-    #outro-url-wrap {
+    #outro-cta-wrap {
       position: absolute;
       left: 0;
       right: 0;
-      top: 1336px;
+      top: 1222px;
       display: flex;
       justify-content: center;
     }
-    #outro-url {
-      padding: 16px 40px;
+    #outro-cta {
+      padding: 20px 44px;
       border-radius: 999px;
       background: var(--sage, #70857a);
       color: #fff;
       font-family: "Open Sans", sans-serif;
       font-weight: 700;
-      font-size: 38px;
+      font-size: 40px;
+      box-shadow: 0 16px 36px rgba(112, 133, 122, 0.35);
+    }
+    #outro-url {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1345px;
+      text-align: center;
+      font-family: "Open Sans", sans-serif;
+      font-weight: 600;
+      font-size: 30px;
+      color: #5d6661;
     }
   </style>
 
   <div id="root" data-composition-id="outro" data-width="1080" data-height="1920">
-    <div id="outro-bg" class="clip" data-start="0" data-duration="5.5" data-track-index="0"></div>
+    <div id="outro-bg" class="clip" data-start="0" data-duration="7.5" data-track-index="0"></div>
     <img id="outro-logo" class="clip" src="assets/brand/logo.png" alt="hediyelikalisveris"
-      data-start="0.15" data-duration="5.35" data-track-index="1" />
-    <div id="outro-line" class="clip" data-start="0.5" data-duration="5" data-track-index="2">
+      data-start="0.15" data-duration="7.35" data-track-index="1" />
+    <div id="outro-line" class="clip" data-start="0.5" data-duration="7" data-track-index="2">
       <span class="w">Tefini</span> <span class="w">yapay</span> <span class="w">zekâ</span> <span class="w">ile</span> <span class="w">tasarla</span>
     </div>
-    <!-- The real tef photo with the AI design on it, from the site's check screen. -->
-    <img id="outro-photo" class="clip" src="assets/ekran/mockup.png" alt="Elif & Kerem tasarımlı tef"
-      data-start="0.3" data-duration="5.2" data-track-index="3" />
-    <div id="outro-sizes" class="clip" data-layout-allow-safe-zone data-start="1.2" data-duration="4.3" data-track-index="4">10 CM · 18 CM TEFLER</div>
-    <div id="outro-url-wrap" class="clip" data-layout-allow-safe-zone data-start="1.6" data-duration="3.9" data-track-index="5"><div id="outro-url">hediyelikalisveris.com</div></div>
+    <!-- The real tef photo with the AI print on it, from the site's check screen. -->
+    <img id="outro-photo" class="clip" src="assets/ekran/mockup.png" alt="Elif & Kerem baskılı tef"
+      data-start="0.3" data-duration="7.2" data-track-index="3" />
+    <div id="outro-models" class="clip" data-layout-allow-safe-zone data-start="1.4" data-duration="6.1" data-track-index="4">10 VE 18 CM · ONLARCA TEF MODELİ</div>
+    <div id="outro-cta-wrap" class="clip" data-layout-allow-safe-zone data-start="4.4" data-duration="3.1" data-track-index="5"><div id="outro-cta">Linke tıkla, sipariş oluştur</div></div>
+    <div id="outro-url" class="clip" data-layout-allow-safe-zone data-start="4.8" data-duration="2.7" data-track-index="6">hediyelikalisveris.com</div>
   </div>
 
   <script>
     const tl = gsap.timeline({ paused: true });
-    // Ground floods in over the last screen.
     tl.fromTo("#outro-bg", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.inOut" }, 0);
     tl.fromTo("#outro-logo", { opacity: 0, filter: "blur(10px)", scale: 1.08 },
       { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.6, ease: "expo.out" }, 0.15);
-    // The tef photo carries in from below, landing on a long tail.
     tl.fromTo("#outro-photo", { opacity: 0, y: 120, scale: 0.92 },
       { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: "expo.out" }, 0.3);
     tl.fromTo("#outro-line .w", { opacity: 0, color: "#c8c2b6" },
       { opacity: 1, color: "#2c3631", duration: 0.25, stagger: 0.08, ease: "power2.out" }, 0.5);
-    tl.fromTo("#outro-sizes", { opacity: 0, filter: "blur(6px)" },
-      { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 1.2);
-    tl.fromTo("#outro-url", { opacity: 0, scale: 0.85 },
-      { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 1.6);
+    tl.fromTo("#outro-models", { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 1.4);
+    // CTA lands as the voice says "linke tıkla".
+    tl.fromTo("#outro-cta", { opacity: 0, scale: 0.85 },
+      { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 4.4);
+    tl.fromTo("#outro-url", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 4.8);
     window.__timelines["outro"] = tl;
   </script>
 </template>

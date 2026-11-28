@@ -31,32 +31,62 @@
   },
   {
     "id": "w5",
-    "text": "tüm",
-    "start": 1.877,
-    "end": 2.048
+    "text": "onlarca",
+    "start": 1.92,
+    "end": 2.816
   },
   {
     "id": "w6",
-    "text": "teflerde,",
-    "start": 2.133,
-    "end": 2.837
+    "text": "çeşit",
+    "start": 2.859,
+    "end": 3.1147
   },
   {
     "id": "w7",
-    "text": "hediyelikalisveris",
-    "start": 2.987,
-    "end": 4.096
+    "text": "tef",
+    "start": 3.2,
+    "end": 3.3707
   },
   {
     "id": "w8",
-    "text": "nokta",
-    "start": 4.181,
-    "end": 4.48
+    "text": "modeli",
+    "start": 3.456,
+    "end": 3.712
   },
   {
     "id": "w9",
-    "text": "com'da!",
-    "start": 4.523,
-    "end": 4.963
+    "text": "için",
+    "start": 3.84,
+    "end": 4.096
+  },
+  {
+    "id": "w10",
+    "text": "linke",
+    "start": 4.395,
+    "end": 4.821
+  },
+  {
+    "id": "w11",
+    "text": "tıkla",
+    "start": 4.864,
+    "end": 5.1627
+  },
+  {
+    "id": "w12",
+    "text": "ve",
+    "start": 5.291,
+    "end": 5.504
+  },
+  {
+    "id": "w13",
+    "text": "sipariş",
+    "start": 5.547,
+    "end": 5.9307
+  },
+  {
+    "id": "w14",
+    "text": "oluştur!",
+    "start": 6.016,
+    "end": 6.449569160997733
   }
 ]
