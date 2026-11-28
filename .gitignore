@@ -7,3 +7,4 @@ out/
 .hyperframes/
 .DS_Store
 !assets/ekran.mp4
+.media/
