@@ -9,3 +9,4 @@ out/
 !assets/ekran.mp4
 .media/
 !duyuru/assets/ekran/*.mp4
+!tef/assets/ekran/*.mp4

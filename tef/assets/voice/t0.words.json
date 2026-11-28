@@ -1,0 +1,32 @@
+[
+  {
+    "id": "w0",
+    "text": "Tefini",
+    "start": 0.299,
+    "end": 0.6827
+  },
+  {
+    "id": "w1",
+    "text": "artık",
+    "start": 0.725,
+    "end": 1.109
+  },
+  {
+    "id": "w2",
+    "text": "yapay",
+    "start": 1.28,
+    "end": 1.664
+  },
+  {
+    "id": "w3",
+    "text": "zekâ",
+    "start": 1.707,
+    "end": 2.005
+  },
+  {
+    "id": "w4",
+    "text": "tasarlıyor!",
+    "start": 2.048,
+    "end": 2.688
+  }
+]

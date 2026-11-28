@@ -1,0 +1,32 @@
+[
+  {
+    "id": "w0",
+    "text": "Yapay",
+    "start": 0.299,
+    "end": 0.64
+  },
+  {
+    "id": "w1",
+    "text": "zekâ",
+    "start": 0.683,
+    "end": 1.024
+  },
+  {
+    "id": "w2",
+    "text": "ile",
+    "start": 1.109,
+    "end": 1.1947
+  },
+  {
+    "id": "w3",
+    "text": "tasarla'ya",
+    "start": 1.365,
+    "end": 2.133
+  },
+  {
+    "id": "w4",
+    "text": "dokun.",
+    "start": 2.176,
+    "end": 2.444
+  }
+]

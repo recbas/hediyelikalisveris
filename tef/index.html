@@ -1,0 +1,133 @@
+<!doctype html>
+<html
+  lang="tr"
+  data-composition-variables='[
+    {"id":"sage","type":"color","label":"Marka yeşili","default":"#70857a"},
+    {"id":"ink","type":"color","label":"Yazı","default":"#2c3631"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --sage: #70857a;
+        --ink: #2c3631;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      /* Full-screen recording: 360x640 viewport at 3x = exactly 1080x1920. */
+      #stage { position: absolute; inset: 0; overflow: hidden; background: #fff; }
+      #zoom { position: absolute; inset: 0; }
+      #zoom video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #titles, #outro, #subtitles { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <!-- Music is 120 BPM: cuts sit on the 0.5 s beat grid. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+      <div id="stage" data-layout-allow-overflow>
+        <div id="zoom">
+          <!-- Recorded on hediyelikalisveris.com in iPhone view, AI design generated live for "Elif & Kerem". -->
+          <video id="v-hook" class="clip" src="assets/ekran/f-sonuc.mp4" muted playsinline
+            data-start="0" data-duration="2.5" data-media-start="1.1" data-playback-rate="0.4" data-track-index="0"></video>
+          <video id="v-urun" class="clip" src="assets/ekran/a-urun.mp4" muted playsinline
+            data-start="2.5" data-duration="2.5" data-media-start="0" data-playback-rate="1.15" data-track-index="0"></video>
+          <video id="v-tarz" class="clip" src="assets/ekran/b-tarz.mp4" muted playsinline
+            data-start="5" data-duration="2.5" data-media-start="0" data-playback-rate="1.1" data-track-index="0"></video>
+          <video id="v-yazi" class="clip" src="assets/ekran/c-yazi.mp4" muted playsinline
+            data-start="7.5" data-duration="3.5" data-media-start="0" data-playback-rate="1.1" data-track-index="0"></video>
+          <video id="v-istek" class="clip" src="assets/ekran/d-istek.mp4" muted playsinline
+            data-start="11" data-duration="2.5" data-media-start="0" data-playback-rate="1.55" data-track-index="0"></video>
+          <video id="v-ai" class="clip" src="assets/ekran/e-olustur.mp4" muted playsinline
+            data-start="13.5" data-duration="4" data-media-start="2" data-playback-rate="10" data-track-index="0"></video>
+          <video id="v-sonuc" class="clip" src="assets/ekran/f-sonuc.mp4" muted playsinline
+            data-start="17.5" data-duration="3.5" data-media-start="0" data-playback-rate="0.6" data-track-index="0"></video>
+          <video id="v-tef" class="clip" src="assets/ekran/f-sonuc.mp4" muted playsinline
+            data-start="21" data-duration="3.5" data-media-start="2.2" data-playback-rate="0.7" data-track-index="0"></video>
+        </div>
+      </div>
+
+      <div id="titles" data-composition-id="titles" data-composition-src="compositions/titles.html"
+        data-start="0" data-duration="24.5" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html"
+        data-start="24.5" data-duration="5.5" data-track-index="2" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+
+      <div id="subtitles" data-composition-id="subtitles" data-composition-src="compositions/subtitles.html"
+        data-start="0" data-duration="30" data-track-index="5" data-track-kind="captions"
+        data-width="1080" data-height="1920"></div>
+
+      <!-- Music: festive HeyGen catalog track, louder bed. -->
+      <audio id="music" class="clip" src="assets/bgm/track.mp3" data-start="0" data-duration="30"
+        data-media-start="0" data-volume="0.3" data-fade-in="0.2" data-fade-out="1.5" data-track-index="6"></audio>
+
+      <!-- Turkish voiceover (HeyGen, DILAI). -->
+      <audio id="vo-0" class="clip" src="assets/voice/t0.wav" data-start="0.0" data-duration="2.847" data-volume="1" data-track-index="7"></audio>
+      <audio id="vo-1" class="clip" src="assets/voice/t1.wav" data-start="2.9" data-duration="2.691" data-volume="1" data-track-index="7"></audio>
+      <audio id="vo-2" class="clip" src="assets/voice/t2.wav" data-start="5.65" data-duration="1.437" data-volume="1" data-track-index="7"></audio>
+      <audio id="vo-3" class="clip" src="assets/voice/t3.wav" data-start="7.65" data-duration="1.75" data-volume="1" data-track-index="7"></audio>
+      <audio id="vo-4" class="clip" src="assets/voice/t4.wav" data-start="11.1" data-duration="2.299" data-volume="1" data-track-index="7"></audio>
+      <audio id="vo-5" class="clip" src="assets/voice/t5.wav" data-start="13.65" data-duration="3.344" data-volume="1" data-track-index="7"></audio>
+      <audio id="vo-6" class="clip" src="assets/voice/t6.wav" data-start="17.6" data-duration="1.489" data-volume="1" data-track-index="7"></audio>
+      <audio id="vo-7" class="clip" src="assets/voice/t7.wav" data-start="21.1" data-duration="2.038" data-volume="1" data-track-index="7"></audio>
+      <audio id="vo-8" class="clip" src="assets/voice/t8.wav" data-start="24.6" data-duration="5.198" data-volume="1" data-track-index="7"></audio>
+
+      <!-- Whoosh on the step changes that move to a new screen; sparkle when the designs and the tef appear. -->
+      <audio id="sfx-1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="2.45" data-duration="0.57" data-volume="0.3" data-track-index="3"></audio>
+      <audio id="sfx-2" class="clip" src="assets/sfx/whoosh.mp3" data-start="13.45" data-duration="0.57" data-volume="0.3" data-track-index="3"></audio>
+      <audio id="sfx-3" class="clip" src="assets/sfx/sparkle.mp3" data-start="17.5" data-duration="1.8" data-volume="0.4" data-track-index="4"></audio>
+      <audio id="sfx-4" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="20.95" data-duration="0.57" data-volume="0.3" data-track-index="3"></audio>
+      <audio id="sfx-5" class="clip" src="assets/sfx/whoosh.mp3" data-start="24.45" data-duration="0.57" data-volume="0.3" data-track-index="3"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const W = 1080, H = 1920;
+      function frame(s, fx, fy) {
+        const lim = (s - 1) / 2;
+        const x = Math.max(-lim * W, Math.min(lim * W, (0.5 - fx) * W * s));
+        const y = Math.max(-lim * H, Math.min(lim * H, (0.5 - fy) * H * s));
+        return { scale: s, x, y };
+      }
+      // Zoom keyframes: [time, scale, fx, fy, move]. move = seconds eased into this state (0 = cut).
+      // Computed from timeline time alone, so every seek lands exactly.
+      const K = [
+        [0, 1.75, 0.5, 0.53, 0],      // hook: the two AI designs
+        [2.5, 1, 0.5, 0.5, 0],        // 1. product page
+        [5, 1.25, 0.5, 0.35, 0],      // 2. style cards
+        [6.3, 1.55, 0.55, 0.32, 0.5],
+        [7.5, 1, 0.5, 0.5, 0],        // 3. text box
+        [8.2, 1.5, 0.34, 0.56, 0.5],
+        [11, 1.4, 0.34, 0.5, 0],      // optional request
+        [13.5, 1, 0.5, 0.5, 0],       // AI working
+        [14.3, 1.35, 0.5, 0.62, 0.6],
+        [17.5, 1.25, 0.5, 0.5, 0],    // 4. results
+        [18.4, 1.8, 0.5, 0.53, 0.6],
+        [20.3, 2.1, 0.28, 0.56, 0.5], // onto "Bunu kullan"
+        [21, 2.2, 0.5, 0.19, 0],      // 5. design on the tef photo
+      ];
+      const ease = gsap.parseEase("power2.inOut");
+      function zoomAt(t) {
+        let i = 0;
+        while (i + 1 < K.length && K[i + 1][0] <= t) i++;
+        let st = frame(K[i][1], K[i][2], K[i][3]);
+        const nxt = K[i + 1];
+        if (nxt && nxt[4] > 0 && t > nxt[0] - nxt[4]) {
+          const b2 = frame(nxt[1], nxt[2], nxt[3]);
+          const k = ease((t - (nxt[0] - nxt[4])) / nxt[4]);
+          st = { scale: st.scale + (b2.scale - st.scale) * k, x: st.x + (b2.x - st.x) * k, y: st.y + (b2.y - st.y) * k };
+        }
+        return st;
+      }
+      const clock = { t: 0 };
+      tl.to(clock, { t: 30, duration: 30, ease: "none", onUpdate: () => gsap.set("#zoom", zoomAt(clock.t)) }, 0);
+      gsap.set("#zoom", zoomAt(0));
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

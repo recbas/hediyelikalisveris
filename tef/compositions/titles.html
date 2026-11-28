@@ -1,0 +1,146 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    /* Step card floating over the full-screen recording. */
+    .card {
+      position: absolute;
+      left: 120px;
+      right: 120px;
+      top: 250px;
+      padding: 26px 30px 32px;
+      border-radius: 40px;
+      background: rgba(250, 247, 241, 0.96);
+      box-shadow: 0 24px 60px rgba(44, 54, 49, 0.22), 0 4px 12px rgba(44, 54, 49, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 24px 8px 10px;
+      border-radius: 999px;
+      background: var(--sage, #70857a);
+      color: #fff;
+      font-family: "Open Sans", sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.14em;
+    }
+    .chip.solo {
+      padding: 8px 24px;
+    }
+    .num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--sage, #70857a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+    .title {
+      margin-top: 16px;
+      font-family: "EB Garamond", serif;
+      font-weight: 600;
+      font-size: 72px;
+      line-height: 1;
+      color: var(--ink, #2c3631);
+      white-space: nowrap;
+    }
+    .title .w {
+      display: inline-block;
+    }
+    .accent {
+      color: var(--sage, #70857a);
+      font-style: italic;
+    }
+    .note {
+      margin-top: 14px;
+      font-family: "Open Sans", sans-serif;
+      font-weight: 600;
+      font-size: 28px;
+      color: #6b736e;
+    }
+    .hook .title {
+      margin-top: 0;
+      font-size: 80px;
+      line-height: 1.05;
+      white-space: normal;
+    }
+    .hook .note {
+      color: var(--sage, #70857a);
+      letter-spacing: 0.12em;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="titles" data-width="1080" data-height="1920">
+    <div id="t-hook" class="card hook clip" data-layout-allow-safe-zone data-start="0" data-duration="2.5" data-track-index="0">
+      <div class="title"><span class="w">Tefini</span> <span class="w accent">yapay</span> <span class="w accent">zekâ</span><br /><span class="w">tasarlasın</span></div>
+      <div class="note" id="hook-note">10 CM VE 18 CM TEFLER</div>
+    </div>
+    <div id="t-1" class="card clip" data-start="2.5" data-duration="2.5" data-track-index="0">
+      <div class="chip"><span class="num">1</span>ADIM</div>
+      <div class="title"><span class="w accent">Yapay</span> <span class="w accent">zekâ</span> <span class="w">ile</span> <span class="w">tasarla</span></div>
+    </div>
+    <div id="t-2" class="card clip" data-start="5" data-duration="2.5" data-track-index="0">
+      <div class="chip"><span class="num">2</span>ADIM</div>
+      <div class="title"><span class="w">Tarzını</span> <span class="w accent">seç</span></div>
+    </div>
+    <div id="t-3" class="card clip" data-start="7.5" data-duration="3.5" data-track-index="0">
+      <div class="chip"><span class="num">3</span>ADIM</div>
+      <div class="title"><span class="w">Yazını</span> <span class="w accent">yaz</span></div>
+    </div>
+    <div id="t-opt" class="card clip" data-start="11" data-duration="2.5" data-track-index="0">
+      <div class="chip solo">İSTEĞE BAĞLI</div>
+      <div class="title"><span class="w">İsteğini</span> <span class="w accent">ekle</span></div>
+    </div>
+    <div id="t-ai" class="card clip" data-start="13.5" data-duration="4" data-track-index="0">
+      <div class="chip solo">YAPAY ZEKÂ</div>
+      <div class="title"><span class="w">Tasarımın</span> <span class="w accent">hazırlanıyor</span></div>
+      <div class="note">yaklaşık 40 saniye · hızlandırıldı</div>
+    </div>
+    <div id="t-4" class="card clip" data-start="17.5" data-duration="3.5" data-track-index="0">
+      <div class="chip"><span class="num">4</span>ADIM</div>
+      <div class="title"><span class="w">Beğendiğini</span> <span class="w accent">seç</span></div>
+    </div>
+    <div id="t-5" class="card clip" style="top: 1290px" data-start="21" data-duration="3.5" data-track-index="0">
+      <div class="chip"><span class="num">5</span>ADIM</div>
+      <div class="title"><span class="w">Tefinde</span> <span class="w accent">gör</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    document.querySelectorAll("#root > .card").forEach((card, i) => {
+      const s = parseFloat(card.dataset.start), d = parseFloat(card.dataset.duration);
+      const inner = card.children;
+      const words = card.querySelectorAll(".w");
+      if (i === 0) {
+        // Frame 0 is the thumbnail: the hook card is fully set from the first frame.
+        tl.set(inner, { opacity: 1 }, 0);
+        tl.fromTo("#hook-note", { opacity: 0, filter: "blur(6px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 0.5);
+      } else {
+        // The card stays put between steps; its contents swap with a blur.
+        tl.fromTo(card.querySelector(".chip"), { opacity: 0, filter: "blur(8px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, s);
+        tl.fromTo(words, { opacity: 0, filter: "blur(6px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.07, ease: "power4.out" }, s + 0.08);
+        const note = card.querySelector(".note");
+        if (note) tl.fromTo(note, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, s + 0.4);
+      }
+      tl.to(inner, { opacity: 0, filter: "blur(8px)", duration: 0.14, ease: "power3.in" }, s + d - 0.16);
+    });
+    window.__timelines["titles"] = tl;
+  </script>
+</template>
