@@ -10,3 +10,7 @@ out/
 .media/
 !duyuru/assets/ekran/*.mp4
 !tef/assets/ekran/*.mp4
+
+# Google Search Console service account anahtarları
+*service-account*.json
+gsc-*.json
