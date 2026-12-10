@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f3ece1; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #f3ece1; }
+      /* Each photo sits in its own camera: the photo fills the frame (cover), the camera moves. */
+      .cam { position: absolute; inset: 0; }
+      .photo { position: absolute; left: -180px; top: 0; width: 1440px; height: 1920px; object-fit: cover; }
+      #lines, #endcard { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <!-- Original product photos from hediyelikalisveris.com (Dantelli Mühürlü Cam Kolonya Şişesi), unedited. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <div id="cam1" class="cam" data-layout-allow-overflow>
+        <img id="p1" class="photo clip" src="assets/foto/genel.jpg" alt="Beş kolonya şişesi"
+          data-start="0" data-duration="4.6" data-track-index="0" />
+      </div>
+      <div id="cam2" class="cam" data-layout-allow-overflow>
+        <img id="p2" class="photo clip" src="assets/foto/el-muhur.jpg" alt="Mühür ve dantel yakın plan"
+          data-start="4" data-duration="2.6" data-track-index="1" />
+      </div>
+      <div id="cam3" class="cam" data-layout-allow-overflow>
+        <img id="p3" class="photo clip" src="assets/foto/tepsi.jpg" alt="Tepside şişeler, dantel ve kapak detayı"
+          data-start="6" data-duration="2.6" data-track-index="0" />
+      </div>
+      <div id="cam4" class="cam" data-layout-allow-overflow>
+        <img id="p4" class="photo clip" src="assets/foto/el-muhur.jpg" alt="Çiçekler arasında elde şişe"
+          data-start="8" data-duration="4.6" data-track-index="1" />
+      </div>
+
+      <div id="lines" data-composition-id="lines" data-composition-src="compositions/lines.html"
+        data-start="0" data-duration="11.9" data-track-index="2" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html"
+        data-start="11.9" data-duration="3.1" data-track-index="3" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+
+      <!-- Soft romantic piano, HeyGen music catalog. -->
+      <audio id="music" class="clip" src="assets/bgm/track.mp3" data-start="0" data-duration="15"
+        data-media-start="0" data-volume="0.85" data-fade-in="0.2" data-fade-out="1.4" data-track-index="4"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const IW = 1440, IH = 1920, FW = 1080, FH = 1920;
+      // Camera on a photo: scale s, focus (fx, fy) in photo fractions; clamped so no edge ever shows.
+      function view(s, fx, fy) {
+        const lx = (IW * s - FW) / 2, ly = (IH * s - FH) / 2;
+        const x = Math.max(-lx, Math.min(lx, -(fx - 0.5) * IW * s));
+        const y = Math.max(-ly, Math.min(ly, -(fy - 0.5) * IH * s));
+        return { scale: s, x, y };
+      }
+      // Shots: [camera, start, end, from(s, fx, fy), to(s, fx, fy)] — slow, eased both ways.
+      const SHOTS = [
+        ["#cam1", 0, 4.6, [1.0, 0.36, 0.5], [1.05, 0.56, 0.5]],     // the five bottles: a slow pan across
+        ["#cam2", 4, 6.6, [1.55, 0.47, 0.5], [1.68, 0.48, 0.47]],    // seal and lace, close
+        ["#cam3", 6, 8.6, [1.3, 0.64, 0.36], [1.36, 0.62, 0.32]],   // lace and wooden caps on the tray
+        ["#cam4", 8, 12.6, [1.22, 0.46, 0.46], [1.0, 0.5, 0.5]],     // pull back: the bottle in hand, among flowers
+      ];
+      const ease = gsap.parseEase("power1.inOut");
+      function place(t) {
+        for (const [cam, a, b, f, g] of SHOTS) {
+          const k = ease(Math.min(1, Math.max(0, (t - a) / (b - a))));
+          const A = view(...f), B = view(...g);
+          gsap.set(cam, { scale: A.scale + (B.scale - A.scale) * k, x: A.x + (B.x - A.x) * k, y: A.y + (B.y - A.y) * k });
+        }
+      }
+      const clock = { t: 0 };
+      tl.to(clock, { t: 15, duration: 15, ease: "none", onUpdate: () => place(clock.t) }, 0);
+      place(0);
+      // Soft dissolves: each incoming photo fades in over the one before it.
+      tl.fromTo("#p2", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.inOut" }, 4.15);
+      tl.fromTo("#p3", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.inOut" }, 6.15);
+      tl.fromTo("#p4", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.inOut" }, 8.1);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

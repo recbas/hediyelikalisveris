@@ -1,0 +1,115 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #ec-ground {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 640px 820px at 50% 46%, rgba(214, 196, 170, 0.32), rgba(214, 196, 170, 0) 72%),
+        linear-gradient(180deg, #f8f3eb 0%, #f3ece1 55%, #ede4d6 100%);
+    }
+    #ec-logo {
+      position: absolute;
+      left: 250px;
+      top: 250px;
+      width: 580px;
+      height: auto;
+    }
+    #ec-line {
+      position: absolute;
+      left: 100px;
+      right: 100px;
+      top: 400px;
+      text-align: center;
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 64px;
+      color: #4a3a2f;
+    }
+    #ec-line .w {
+      display: inline-block;
+    }
+    #ec-card {
+      position: absolute;
+      left: 270px;
+      top: 520px;
+      width: 540px;
+      height: 720px;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 34px 70px rgba(74, 58, 47, 0.22), 0 6px 14px rgba(74, 58, 47, 0.1);
+    }
+    #ec-photo {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 540px;
+      height: 720px;
+      object-fit: cover;
+    }
+    #ec-cta-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1290px;
+      display: flex;
+      justify-content: center;
+    }
+    #ec-cta {
+      padding: 16px 42px 18px;
+      border-radius: 999px;
+      border: 2px solid #b59a7c;
+      background: rgba(255, 252, 247, 0.9);
+      color: #4a3a2f;
+      font-family: "Open Sans", sans-serif;
+      font-weight: 600;
+      font-size: 34px;
+      letter-spacing: 0.06em;
+    }
+    #ec-url {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 1384px;
+      text-align: center;
+      font-family: "Open Sans", sans-serif;
+      font-weight: 600;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+      color: #8a7462;
+    }
+  </style>
+
+  <!-- Below y = 1440 stays empty: room for the Instagram / Facebook link sticker. -->
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <div id="ec-ground" class="clip" data-start="0" data-duration="3.1" data-track-index="0"></div>
+    <img id="ec-logo" class="clip" src="assets/brand/logo.png" alt="hediyelikalisveris"
+      data-start="0.35" data-duration="2.75" data-track-index="1" />
+    <div id="ec-line" class="clip" data-start="0.7" data-duration="2.4" data-track-index="2">
+      <span class="w">Size</span> <span class="w">özel</span> <span class="w">hazırlayalım.</span>
+    </div>
+    <div id="ec-card" class="clip" data-start="0.1" data-duration="3" data-track-index="3">
+      <img id="ec-photo" src="assets/foto/genel.jpg" alt="Dantelli mühürlü cam kolonya şişeleri" />
+    </div>
+    <div id="ec-cta-wrap" class="clip" data-layout-allow-safe-zone data-start="0.8" data-duration="2.3" data-track-index="4"><div id="ec-cta">Ürünü keşfet</div></div>
+    <div id="ec-url" class="clip" data-layout-allow-safe-zone data-start="0.95" data-duration="2.15" data-track-index="5">hediyelikalisveris.com</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ec-ground", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "power1.inOut" }, 0);
+    // The photo settles into its frame: a slow, small move with a long tail.
+    tl.fromTo("#ec-card", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 1.1, ease: "power3.out" }, 0.1);
+    tl.fromTo("#ec-photo", { scale: 1.04 }, { scale: 1.0, duration: 3, ease: "power1.out" }, 0.1);
+    tl.fromTo("#ec-logo", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "power2.out" }, 0.35);
+    tl.fromTo("#ec-line .w", { opacity: 0, filter: "blur(5px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.5, stagger: 0.1, ease: "power2.out" }, 0.7);
+    tl.fromTo("#ec-cta", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.8);
+    tl.fromTo("#ec-url", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, 0.95);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>

@@ -1,0 +1,77 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    /* Soft cream veil at the top so the words read on the light photos. */
+    #veil {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 820px;
+      background: linear-gradient(180deg, rgba(247, 241, 232, 0.95) 0%, rgba(247, 241, 232, 0.86) 32%, rgba(247, 241, 232, 0.45) 64%, rgba(247, 241, 232, 0) 100%);
+    }
+    .line {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 300px;
+      text-align: center;
+      font-family: "EB Garamond", serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 72px;
+      line-height: 1.16;
+      color: #3b2d24;
+      letter-spacing: 0.005em;
+    }
+    .line .w {
+      display: inline-block;
+    }
+    .rule {
+      display: block;
+      width: 64px;
+      height: 2px;
+      margin: 0 auto 30px;
+      background: #b59a7c;
+    }
+  </style>
+
+  <div id="root" data-composition-id="lines" data-width="1080" data-height="1920">
+    <div id="veil" class="clip" data-start="0" data-duration="11.9" data-track-index="0"></div>
+
+    <div id="l1" class="line clip" data-start="0.4" data-duration="3.4" data-track-index="1">
+      <span class="rule"></span>
+      <span class="w">En</span> <span class="w">güzel</span> <span class="w">günlerinizden</span><br />
+      <span class="w">kalıcı</span> <span class="w">bir</span> <span class="w">hatıra…</span> <span class="w">🤍</span>
+    </div>
+    <div id="l2" class="line clip" data-start="4.3" data-duration="3.5" data-track-index="1">
+      <span class="rule"></span>
+      <span class="w">Her</span> <span class="w">detayı</span> <span class="w">özenle,</span><br />
+      <span class="w">sizin</span> <span class="w">için</span> <span class="w">hazırlanıyor.</span>
+    </div>
+    <div id="l3" class="line clip" data-start="8.4" data-duration="3.35" data-track-index="1">
+      <span class="rule"></span>
+      <span class="w">Sevdiklerinize</span> <span class="w">zarif</span> <span class="w">ve</span><br />
+      <span class="w">unutulmaz</span> <span class="w">bir</span> <span class="w">hediye.</span>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#veil", { opacity: 0.85 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, 0);
+    ["#l1", "#l2", "#l3"].forEach((sel) => {
+      const el = document.querySelector(sel);
+      const s = parseFloat(el.dataset.start), d = parseFloat(el.dataset.duration);
+      // The rule draws in first, then the words arrive softly, one after another.
+      tl.fromTo(sel + " .rule", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.6, ease: "power2.out" }, s);
+      tl.fromTo(sel + " .w", { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.5, stagger: 0.09, ease: "power2.out" }, s + 0.15);
+      // Leave as one quiet fade.
+      tl.to(sel + " > *", { opacity: 0, filter: "blur(4px)", duration: 0.45, ease: "power1.in" }, s + d - 0.5);
+    });
+    window.__timelines["lines"] = tl;
+  </script>
+</template>
