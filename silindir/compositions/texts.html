@@ -4,7 +4,7 @@
       position: absolute;
       inset: 0;
     }
-    /* Reels-style captions: words on solid boxes, stacked, top band. */
+    /* Soft captions: rounded Nunito on cream pills, top band. */
     .cap {
       position: absolute;
       left: 0;
@@ -13,61 +13,52 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
-    .box {
+    .pill {
       display: inline-block;
-      padding: 10px 28px 14px;
-      border-radius: 18px;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 800;
-      font-size: 74px;
-      line-height: 1.05;
-      letter-spacing: -0.01em;
-      box-shadow: 0 14px 30px rgba(20, 24, 22, 0.28);
-    }
-    .light {
-      background: #fffaf3;
-      color: #2c3631;
-    }
-    .sage {
-      background: #70857a;
-      color: #ffffff;
-    }
-    .small {
-      font-size: 40px;
+      padding: 14px 40px 18px;
+      border-radius: 999px;
+      background: rgba(255, 250, 243, 0.9);
+      color: #3f4a44;
+      font-family: "Nunito", sans-serif;
       font-weight: 700;
-      letter-spacing: 0.12em;
-      padding: 10px 24px 12px;
+      font-size: 62px;
+      line-height: 1.1;
+      box-shadow: 0 10px 30px rgba(40, 46, 43, 0.16);
+    }
+    .kicker {
+      display: inline-block;
+      padding: 8px 26px 10px;
+      border-radius: 999px;
+      background: rgba(112, 133, 122, 0.92);
+      color: #ffffff;
+      font-family: "Nunito", sans-serif;
+      font-weight: 700;
+      font-size: 34px;
+      letter-spacing: 0.04em;
+    }
+    .accent {
+      color: #70857a;
     }
   </style>
 
   <div id="root" data-composition-id="texts" data-width="1080" data-height="1920">
-    <div id="c0" class="cap clip" data-layout-allow-safe-zone data-start="0" data-duration="1.45" data-track-index="0">
-      <span class="box sage small">MİSAFİR HEDİYESİ</span>
-      <span class="box light">Silindir kutuda</span>
-      <span class="box light">şıklık</span>
+    <div id="c0" class="cap clip" data-layout-allow-safe-zone data-start="0" data-duration="2.4" data-track-index="0">
+      <span class="kicker">misafir hediyesi</span>
+      <span class="pill">Silindir kutuda <span class="accent">şıklık</span></span>
     </div>
-    <div id="c1" class="cap clip" data-layout-allow-safe-zone data-start="1.5" data-duration="2.95" data-track-index="0">
-      <span class="box light">Kokulu mum</span>
+    <div id="c1" class="cap clip" data-layout-allow-safe-zone data-start="2.7" data-duration="3.7" data-track-index="0">
+      <span class="pill">Kokulu mum</span>
     </div>
-    <div id="c2" class="cap clip" data-layout-allow-safe-zone data-start="4.5" data-duration="2.95" data-track-index="0">
-      <span class="box sage">Oda kokusu</span>
+    <div id="c2" class="cap clip" data-layout-allow-safe-zone data-start="6.7" data-duration="3.7" data-track-index="0">
+      <span class="pill">Oda kokusu</span>
     </div>
-    <div id="c3" class="cap clip" data-layout-allow-safe-zone data-start="7.5" data-duration="2.45" data-track-index="0">
-      <span class="box light">Kişiye özel</span>
-      <span class="box sage">monogram</span>
+    <div id="c3" class="cap clip" data-layout-allow-safe-zone data-start="10.7" data-duration="3.7" data-track-index="0">
+      <span class="pill">Kişiye özel <span class="accent">monogram</span></span>
     </div>
-    <div id="c4" class="cap clip" data-layout-allow-safe-zone data-start="10" data-duration="3.45" data-track-index="0">
-      <span class="box light">Renk renk</span>
-      <span class="box sage">kurdeleler</span>
-    </div>
-    <div id="c5" class="cap clip" data-layout-allow-safe-zone data-start="13.5" data-duration="2.95" data-track-index="0">
-      <span class="box sage">Özenle</span>
-      <span class="box light">paketlenir</span>
-    </div>
-    <div id="c6" class="cap clip" data-layout-allow-safe-zone data-start="16.5" data-duration="1.45" data-track-index="0">
-      <span class="box light">Davetinize özel</span>
+    <div id="c4" class="cap clip" data-layout-allow-safe-zone data-start="14.7" data-duration="3.7" data-track-index="0">
+      <span class="pill">Özenle paketlenir</span>
     </div>
   </div>
 
@@ -75,16 +66,15 @@
     const tl = gsap.timeline({ paused: true });
     document.querySelectorAll("#root .cap").forEach((cap, i) => {
       const s = parseFloat(cap.dataset.start), d = parseFloat(cap.dataset.duration);
-      const boxes = cap.querySelectorAll(".box");
+      const items = cap.children;
       if (i === 0) {
-        // Thumbnail frame: the hook is fully on screen at 0; it only settles.
-        tl.fromTo(boxes, { scale: 1.12 }, { scale: 1, duration: 0.45, stagger: 0.06, ease: "back.out(1.6)" }, 0);
+        // Thumbnail frame: the hook reads at 0; it only drifts up a touch.
+        tl.fromTo(items, { y: 10 }, { y: 0, duration: 1.0, ease: "power2.out" }, 0);
       } else {
-        // Boxes pop in on the beat, one per half-beat.
-        tl.fromTo(boxes, { opacity: 0, scale: 0.6, y: 30 },
-          { opacity: 1, scale: 1, y: 0, duration: 0.32, stagger: 0.25, ease: "back.out(1.8)" }, s);
+        // A calm arrival: fade and a small rise, one after the other.
+        tl.fromTo(items, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.15, ease: "power2.out" }, s);
       }
-      tl.to(boxes, { opacity: 0, scale: 0.85, duration: 0.14, ease: "power3.in" }, s + d - 0.15);
+      tl.to(items, { opacity: 0, duration: 0.4, ease: "power1.in" }, s + d - 0.42);
     });
     window.__timelines["texts"] = tl;
   </script>

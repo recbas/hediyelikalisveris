@@ -10,119 +10,60 @@
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #f4efe6; }
       .shot { position: absolute; inset: 0; }
       .shot video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
-      .flash { position: absolute; inset: 0; background: #fffdf8; opacity: 0; z-index: 40; }
       #texts, #endcard { position: absolute; inset: 0; z-index: 50; }
     </style>
   </head>
   <body>
     <!-- Scenes from 5 @hediyelikalisveris reels (silindir kutu products). Music 120 BPM, starts on its first beat: cuts on the 0.5 s grid. -->
-    <div id="root" data-composition-id="main" data-start="0" data-duration="22" data-width="1080" data-height="1920" data-motion-blur="on">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="23" data-width="1080" data-height="1920">
       <div id="w1" class="shot" style="z-index:1" data-layout-allow-overflow>
-        <video id="v1" class="clip" src="assets/reels/r4.mp4" muted playsinline data-start="0.0" data-duration="1.75" data-media-start="16.0" data-playback-rate="1.1" data-track-index="1"></video>
+        <video id="v1" class="clip" src="assets/reels/r4.mp4" muted playsinline data-start="0.0" data-duration="3.0" data-media-start="15.6" data-playback-rate="1.0" data-track-index="1"></video>
       </div>
       <div id="w2" class="shot" style="z-index:2" data-layout-allow-overflow>
-        <video id="v2" class="clip" src="assets/reels/r1.mp4" muted playsinline data-start="1.5" data-duration="1.25" data-media-start="2.0" data-playback-rate="1.5" data-track-index="0"></video>
+        <video id="v2" class="clip" src="assets/reels/r1.mp4" muted playsinline data-start="2.5" data-duration="2.5" data-media-start="2.0" data-playback-rate="1.1" data-track-index="0"></video>
       </div>
       <div id="w3" class="shot" style="z-index:3" data-layout-allow-overflow>
-        <video id="v3" class="clip" src="assets/reels/r4.mp4" muted playsinline data-start="2.5" data-duration="1.25" data-media-start="1.5" data-playback-rate="1.5" data-track-index="1"></video>
+        <video id="v3" class="clip" src="assets/reels/r3.mp4" muted playsinline data-start="4.5" data-duration="2.5" data-media-start="0.0" data-playback-rate="1.1" data-track-index="1"></video>
       </div>
       <div id="w4" class="shot" style="z-index:4" data-layout-allow-overflow>
-        <video id="v4" class="clip" src="assets/reels/r3.mp4" muted playsinline data-start="3.5" data-duration="1.25" data-media-start="0.0" data-playback-rate="1.5" data-track-index="0"></video>
+        <video id="v4" class="clip" src="assets/reels/r5.mp4" muted playsinline data-start="6.5" data-duration="2.5" data-media-start="2.5" data-playback-rate="1.1" data-track-index="0"></video>
       </div>
       <div id="w5" class="shot" style="z-index:5" data-layout-allow-overflow>
-        <video id="v5" class="clip" src="assets/reels/r5.mp4" muted playsinline data-start="4.5" data-duration="1.25" data-media-start="2.0" data-playback-rate="1.5" data-track-index="1"></video>
+        <video id="v5" class="clip" src="assets/reels/r2.mp4" muted playsinline data-start="8.5" data-duration="2.5" data-media-start="4.8" data-playback-rate="1.15" data-track-index="1"></video>
       </div>
       <div id="w6" class="shot" style="z-index:6" data-layout-allow-overflow>
-        <video id="v6" class="clip" src="assets/reels/r2.mp4" muted playsinline data-start="5.5" data-duration="1.25" data-media-start="5.0" data-playback-rate="1.8" data-track-index="0"></video>
+        <video id="v6" class="clip" src="assets/reels/r3.mp4" muted playsinline data-start="10.5" data-duration="2.5" data-media-start="7.0" data-playback-rate="1.1" data-track-index="0"></video>
       </div>
       <div id="w7" class="shot" style="z-index:7" data-layout-allow-overflow>
-        <video id="v7" class="clip" src="assets/reels/r5.mp4" muted playsinline data-start="6.5" data-duration="1.25" data-media-start="7.0" data-playback-rate="1.5" data-track-index="1"></video>
+        <video id="v7" class="clip" src="assets/reels/r2.mp4" muted playsinline data-start="12.5" data-duration="2.5" data-media-start="8.2" data-playback-rate="1.1" data-track-index="1"></video>
       </div>
       <div id="w8" class="shot" style="z-index:8" data-layout-allow-overflow>
-        <video id="v8" class="clip" src="assets/reels/r1.mp4" muted playsinline data-start="7.5" data-duration="1.25" data-media-start="4.0" data-playback-rate="1.5" data-track-index="0"></video>
+        <video id="v8" class="clip" src="assets/reels/r1.mp4" muted playsinline data-start="14.5" data-duration="2.5" data-media-start="9.5" data-playback-rate="1.1" data-track-index="0"></video>
       </div>
       <div id="w9" class="shot" style="z-index:9" data-layout-allow-overflow>
-        <video id="v9" class="clip" src="assets/reels/r3.mp4" muted playsinline data-start="8.5" data-duration="1.75" data-media-start="6.5" data-playback-rate="1.6" data-track-index="1"></video>
+        <video id="v9" class="clip" src="assets/reels/r3.mp4" muted playsinline data-start="16.5" data-duration="2.5" data-media-start="12.3" data-playback-rate="1.0" data-track-index="1"></video>
       </div>
-      <div id="w10" class="shot" style="z-index:10" data-layout-allow-overflow>
-        <video id="v10" class="clip" src="assets/reels/r2.mp4" muted playsinline data-start="10.0" data-duration="1.25" data-media-start="8.0" data-playback-rate="1.5" data-track-index="0"></video>
-      </div>
-      <div id="w11" class="shot" style="z-index:11" data-layout-allow-overflow>
-        <video id="v11" class="clip" src="assets/reels/r5.mp4" muted playsinline data-start="11.0" data-duration="1.25" data-media-start="11.5" data-playback-rate="1.5" data-track-index="1"></video>
-      </div>
-      <div id="w12" class="shot" style="z-index:12" data-layout-allow-overflow>
-        <video id="v12" class="clip" src="assets/reels/r4.mp4" muted playsinline data-start="12.0" data-duration="1.75" data-media-start="9.5" data-playback-rate="1.6" data-track-index="0"></video>
-      </div>
-      <div id="w13" class="shot" style="z-index:13" data-layout-allow-overflow>
-        <video id="v13" class="clip" src="assets/reels/r1.mp4" muted playsinline data-start="13.5" data-duration="1.25" data-media-start="9.0" data-playback-rate="1.5" data-track-index="1"></video>
-      </div>
-      <div id="w14" class="shot" style="z-index:14" data-layout-allow-overflow>
-        <video id="v14" class="clip" src="assets/reels/r3.mp4" muted playsinline data-start="14.5" data-duration="1.25" data-media-start="13.0" data-playback-rate="1.4" data-track-index="0"></video>
-      </div>
-      <div id="w15" class="shot" style="z-index:15" data-layout-allow-overflow>
-        <video id="v15" class="clip" src="assets/reels/r2.mp4" muted playsinline data-start="15.5" data-duration="1.25" data-media-start="11.0" data-playback-rate="1.5" data-track-index="1"></video>
-      </div>
-      <div id="w16" class="shot" style="z-index:16" data-layout-allow-overflow>
-        <video id="v16" class="clip" src="assets/reels/r4.mp4" muted playsinline data-start="16.5" data-duration="1.8" data-media-start="17.0" data-playback-rate="0.9" data-track-index="0"></video>
-      </div>
-
-      <div id="fl1" class="flash clip" data-start="4.42" data-duration="0.3" data-track-index="3"></div>
-      <div id="fl2" class="flash clip" data-start="7.42" data-duration="0.3" data-track-index="3"></div>
-      <div id="fl3" class="flash clip" data-start="9.92" data-duration="0.3" data-track-index="3"></div>
-      <div id="fl4" class="flash clip" data-start="13.42" data-duration="0.3" data-track-index="3"></div>
-      <div id="fl5" class="flash clip" data-start="17.92" data-duration="0.3" data-track-index="3"></div>
 
       <div id="texts" data-composition-id="texts" data-composition-src="compositions/texts.html"
-        data-start="0" data-duration="18" data-track-index="4" data-track-kind="graphics"
+        data-start="0" data-duration="18.5" data-track-index="4" data-track-kind="graphics"
         data-width="1080" data-height="1920"></div>
 
       <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html"
-        data-start="18" data-duration="4" data-track-index="5" data-track-kind="graphics"
+        data-start="18.5" data-duration="4.5" data-track-index="5" data-track-kind="graphics"
         data-width="1080" data-height="1920"></div>
 
-      <audio id="music" class="clip" src="assets/bgm/track.mp3" data-start="0" data-duration="22"
-        data-media-start="1.01" data-volume="0.9" data-fade-out="1.2" data-track-index="6"></audio>
-      <audio id="sfx1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="1.44" data-duration="0.57" data-volume="0.22" data-track-index="7"></audio>
-      <audio id="sfx2" class="clip" src="assets/sfx/whoosh.mp3" data-start="3.44" data-duration="0.57" data-volume="0.22" data-track-index="7"></audio>
-      <audio id="sfx3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="5.44" data-duration="0.57" data-volume="0.22" data-track-index="7"></audio>
-      <audio id="sfx4" class="clip" src="assets/sfx/whoosh.mp3" data-start="8.44" data-duration="0.57" data-volume="0.22" data-track-index="7"></audio>
-      <audio id="sfx5" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="10.94" data-duration="0.57" data-volume="0.22" data-track-index="7"></audio>
-      <audio id="sfx6" class="clip" src="assets/sfx/whoosh.mp3" data-start="14.44" data-duration="0.57" data-volume="0.22" data-track-index="7"></audio>
-      <audio id="sfx7" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="16.44" data-duration="0.57" data-volume="0.22" data-track-index="7"></audio>
+      <audio id="music" class="clip" src="assets/bgm/track.mp3" data-start="0" data-duration="23"
+        data-media-start="1.01" data-volume="0.8" data-fade-in="0.3" data-fade-out="1.6" data-track-index="6"></audio>
     </div>
 
     <script>
       const tl = gsap.timeline({ paused: true });
       // Each incoming shot arrives over the one still playing beneath it: [wrapper, cut time, kind].
-      const CUTS = [
-        ["#w1", 0.0, "none"],
-        ["#w2", 1.5, "whipL"],
-        ["#w3", 2.5, "punch"],
-        ["#w4", 3.5, "whipU"],
-        ["#w5", 4.5, "flash"],
-        ["#w6", 5.5, "whipR"],
-        ["#w7", 6.5, "punch"],
-        ["#w8", 7.5, "flash"],
-        ["#w9", 8.5, "whipL"],
-        ["#w10", 10.0, "flash"],
-        ["#w11", 11.0, "whipU"],
-        ["#w12", 12.0, "punch"],
-        ["#w13", 13.5, "flash"],
-        ["#w14", 14.5, "whipR"],
-        ["#w15", 15.5, "punch"],
-        ["#w16", 16.5, "whipL"],
-      ];
-      CUTS.forEach(([w, t, kind]) => {
-        if (kind === "whipL") tl.fromTo(w, { x: 1080 }, { x: 0, duration: 0.22, ease: "power3.out" }, t);
-        if (kind === "whipR") tl.fromTo(w, { x: -1080 }, { x: 0, duration: 0.22, ease: "power3.out" }, t);
-        if (kind === "whipU") tl.fromTo(w, { y: 1920 }, { y: 0, duration: 0.24, ease: "power3.out" }, t);
-        if (kind === "punch") tl.fromTo(w, { scale: 1.32 }, { scale: 1, duration: 0.38, ease: "expo.out" }, t);
-        if (kind === "flash") tl.fromTo(w, { scale: 1.08 }, { scale: 1, duration: 0.45, ease: "expo.out" }, t);
-      });
-      document.querySelectorAll(".flash").forEach((f) => {
-        const s = parseFloat(f.dataset.start);
-        tl.fromTo(f, { opacity: 0 }, { opacity: 0.9, duration: 0.08, ease: "power2.in" }, s);
-        tl.to(f, { opacity: 0, duration: 0.2, ease: "power2.out" }, s + 0.08);
+      // Gentle: each new scene dissolves in over half a second, then drifts in slowly for its whole length.
+      const SHOTS = [["#w1", 0.0, 2.5], ["#w2", 2.5, 4.5], ["#w3", 4.5, 6.5], ["#w4", 6.5, 8.5], ["#w5", 8.5, 10.5], ["#w6", 10.5, 12.5], ["#w7", 12.5, 14.5], ["#w8", 14.5, 16.5], ["#w9", 16.5, 18.5]];
+      SHOTS.forEach(([w, a, b], i) => {
+        if (i > 0) tl.fromTo(w + " video", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.inOut" }, a);
+        tl.fromTo(w, { scale: 1.0 }, { scale: 1.05, duration: b - a + 0.5, ease: "none" }, a);
       });
       window.__timelines["main"] = tl;
     </script>
