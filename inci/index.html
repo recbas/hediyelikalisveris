@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+      #stage, #zoom { position: absolute; inset: 0; }
+      #zoom video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      /* Soft touch marker at each real tap from the recording. */
+      .tap { position: absolute; width: 140px; height: 140px; border-radius: 50%; background: rgba(255,255,255,0.55); border: 5px solid rgba(112,133,122,0.9); z-index: 30; }
+      #texts, #endcard { position: absolute; inset: 0; z-index: 40; }
+    </style>
+  </head>
+  <body>
+    <!-- Reel from @hediyelikalisveris + one real take on hediyelikalisveris.com (iPhone view, Türkiye store): discount, personalisation, add to cart. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="24.29" data-width="1080" data-height="1920">
+      <div id="stage" data-layout-allow-overflow>
+        <div id="zoom">
+          <video id="rA" class="clip" src="assets/video/reel.mp4" muted playsinline data-start="0.0" data-duration="2.38" data-media-start="0.3" data-playback-rate="1.25" data-track-index="0"></video>
+          <video id="rB" class="clip" src="assets/video/reel.mp4" muted playsinline data-start="2.38" data-duration="2.38" data-media-start="5.2" data-playback-rate="1.3" data-track-index="0"></video>
+          <video id="s1" class="clip" src="assets/video/site.mp4" muted playsinline data-start="4.76" data-duration="3.81" data-media-start="0.0" data-playback-rate="1.1549" data-track-index="0"></video>
+          <video id="s2" class="clip" src="assets/video/site.mp4" muted playsinline data-start="8.57" data-duration="5.24" data-media-start="4.4" data-playback-rate="1.5649" data-track-index="0"></video>
+          <video id="s3" class="clip" src="assets/video/site.mp4" muted playsinline data-start="13.81" data-duration="2.86" data-media-start="12.6" data-playback-rate="1.1853" data-track-index="0"></video>
+          <video id="s4" class="clip" src="assets/video/site.mp4" muted playsinline data-start="16.67" data-duration="3.81" data-media-start="15.99" data-playback-rate="1.0052" data-track-index="0"></video>
+        </div>
+      </div>
+      <div id="tap1" class="tap clip" style="left:470px;top:889px" data-start="8.771" data-duration="0.5" data-track-index="2"></div>
+      <div id="tap2" class="tap clip" style="left:470px;top:891px" data-start="9.854" data-duration="0.5" data-track-index="2"></div>
+      <div id="tap3" class="tap clip" style="left:470px;top:1171px" data-start="11.036" data-duration="0.5" data-track-index="2"></div>
+      <div id="tap4" class="tap clip" style="left:470px;top:890px" data-start="14.153" data-duration="0.5" data-track-index="2"></div>
+      <div id="tap5" class="tap clip" style="left:470px;top:933px" data-start="15.93" data-duration="0.5" data-track-index="2"></div>
+      <div id="tap6" class="tap clip" style="left:470px;top:1469px" data-start="16.58" data-duration="0.5" data-track-index="2"></div>
+
+      <div id="texts" data-composition-id="texts" data-composition-src="compositions/texts.html"
+        data-start="0" data-duration="20.48" data-track-index="3" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html"
+        data-start="20.48" data-duration="3.81" data-track-index="4" data-track-kind="graphics"
+        data-width="1080" data-height="1920"></div>
+
+      <!-- Upbeat music (HeyGen catalog, 126 BPM), entered on its first beat. -->
+      <audio id="music" class="clip" src="assets/bgm/track.mp3" data-start="0" data-duration="24.29"
+        data-media-start="0.48" data-volume="0.75" data-fade-out="1.4" data-track-index="6"></audio>
+      <audio id="click1" class="clip" src="assets/sfx/click-soft.mp3" data-start="8.761" data-duration="0.37" data-volume="0.7" data-track-index="7"></audio>
+      <audio id="click2" class="clip" src="assets/sfx/click-soft.mp3" data-start="9.844" data-duration="0.37" data-volume="0.7" data-track-index="7"></audio>
+      <audio id="click3" class="clip" src="assets/sfx/click-soft.mp3" data-start="11.026" data-duration="0.37" data-volume="0.7" data-track-index="7"></audio>
+      <audio id="click4" class="clip" src="assets/sfx/click-soft.mp3" data-start="14.143" data-duration="0.37" data-volume="0.7" data-track-index="7"></audio>
+      <audio id="click5" class="clip" src="assets/sfx/click.mp3" data-start="15.92" data-duration="0.37" data-volume="0.7" data-track-index="7"></audio>
+      <audio id="click6" class="clip" src="assets/sfx/click.mp3" data-start="16.57" data-duration="0.37" data-volume="0.9" data-track-index="7"></audio>
+      <audio id="pop1" class="clip" src="assets/sfx/pop.mp3" data-start="0.53" data-duration="0.5" data-volume="0.7" data-track-index="8"></audio>
+      <audio id="ping1" class="clip" src="assets/sfx/ping.mp3" data-start="0.6" data-duration="1.32" data-volume="0.45" data-track-index="9"></audio>
+      <audio id="pop2" class="clip" src="assets/sfx/pop.mp3" data-start="6.28" data-duration="0.5" data-volume="0.6" data-track-index="8"></audio>
+      <audio id="ping2" class="clip" src="assets/sfx/ping.mp3" data-start="18.88" data-duration="1.32" data-volume="0.45" data-track-index="9"></audio>
+      <audio id="click-ec1" class="clip" src="assets/sfx/click.mp3" data-start="21.5" data-duration="0.37" data-volume="0.8" data-track-index="7"></audio>
+      <audio id="sparkle1" class="clip" src="assets/sfx/sparkle.mp3" data-start="21.55" data-duration="1.8" data-volume="0.4" data-track-index="9"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const W = 1080, H = 1920;
+      function frame(s, fx, fy) {
+        const lim = (s - 1) / 2;
+        return { scale: s, x: Math.max(-lim * W, Math.min(lim * W, (0.5 - fx) * W * s)), y: Math.max(-lim * H, Math.min(lim * H, (0.5 - fy) * H * s)) };
+      }
+      // [time, scale, fx, fy, move]: move = seconds eased into this state (0 = cut). Zoom stays 1 while taps happen.
+      const K = [
+        [0, 1.0, 0.5, 0.5, 0],
+        [2.38, 1.04, 0.5, 0.5, 2.3],      // reel trays: slow drift in
+        [4.76, 1.0, 0.5, 0.5, 0],         // site: product page
+        [6.75, 1.08, 0.5, 0.52, 0.6],      // the price block with the discount and countdown
+        [8.3, 1.08, 0.5, 0.52, 0],
+        [8.57, 1.0, 0.5, 0.5, 0],         // personalise (taps): no zoom
+        [16.67, 1.0, 0.5, 0.5, 0],        // cart
+        [19.5, 1.15, 0.5, 0.95, 0.6],       // the campaign discount line and total
+      ];
+      const ease = gsap.parseEase("power2.inOut");
+      function zoomAt(t) {
+        let i = 0;
+        while (i + 1 < K.length && K[i + 1][0] <= t) i++;
+        let st = frame(K[i][1], K[i][2], K[i][3]);
+        const n = K[i + 1];
+        if (n && n[4] > 0 && t > n[0] - n[4]) {
+          const b = frame(n[1], n[2], n[3]), k = ease((t - (n[0] - n[4])) / n[4]);
+          st = { scale: st.scale + (b.scale - st.scale) * k, x: st.x + (b.x - st.x) * k, y: st.y + (b.y - st.y) * k };
+        }
+        return st;
+      }
+      const clock = { t: 0 };
+      tl.to(clock, { t: 24.29, duration: 24.29, ease: "none", onUpdate: () => gsap.set("#zoom", zoomAt(clock.t)) }, 0);
+      gsap.set("#zoom", zoomAt(0));
+      // Tap markers: a quick press and release.
+      document.querySelectorAll(".tap").forEach((el) => {
+        const s = parseFloat(el.dataset.start);
+        tl.fromTo(el, { opacity: 0.95, scale: 0.55 }, { opacity: 0, scale: 1.15, duration: 0.45, ease: "power2.out" }, s);
+      });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

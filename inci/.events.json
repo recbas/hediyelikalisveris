@@ -1,0 +1,79 @@
+{
+ "total": 19.812,
+ "taps": [
+  {
+   "label": "kisisellestir",
+   "t": 4.746,
+   "x": 540,
+   "y": 959
+  },
+  {
+   "label": "isim",
+   "t": 6.441,
+   "x": 540,
+   "y": 961
+  },
+  {
+   "label": "tarih",
+   "t": 8.291,
+   "x": 540,
+   "y": 1241
+  },
+  {
+   "label": "adet",
+   "t": 13.03,
+   "x": 540,
+   "y": 960
+  },
+  {
+   "label": "onay",
+   "t": 15.137,
+   "x": 540,
+   "y": 1003
+  },
+  {
+   "label": "sepete",
+   "t": 15.987,
+   "x": 540,
+   "y": 1539
+  }
+ ],
+ "marks": [
+  {
+   "name": "urun",
+   "t": 0
+  },
+  {
+   "name": "indirim",
+   "t": 1.938
+  },
+  {
+   "name": "kisisellestir",
+   "t": 4.496
+  },
+  {
+   "name": "isim",
+   "t": 6.191
+  },
+  {
+   "name": "onizleme",
+   "t": 10.262
+  },
+  {
+   "name": "adet",
+   "t": 12.78
+  },
+  {
+   "name": "onay",
+   "t": 14.887
+  },
+  {
+   "name": "sepete",
+   "t": 15.737
+  },
+  {
+   "name": "sepet",
+   "t": 15.987
+  }
+ ]
+}
